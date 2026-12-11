@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Results - EMP</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #26334d;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #101d46, #2456b3);
+            color: white;
+            padding: 30px 0;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 5px 18px rgba(16, 29, 70, 0.15);
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #c9dcff;
+            margin-bottom: 8px;
+        }
+
+        .page-header h2 {
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #dce8ff;
+            margin-bottom: 0;
+        }
+
+        .btn-dashboard {
+            background: rgba(255,255,255,0.13);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-dashboard:hover {
+            background: white;
+            color: #173b7a;
+        }
+
+        .main-content {
+            padding-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h4 {
+            font-weight: 800;
+            color: #172b55;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: #7b879c;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .result-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 55, 100, 0.07);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .result-header {
+            background: linear-gradient(135deg, #172b55, #2862c5);
+            color: white;
+            padding: 20px 24px;
+        }
+
+        .result-header h5 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .result-header p {
+            color: #dce8ff;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .result-body {
+            padding: 24px;
+        }
+
+        .score-panel {
+            background: linear-gradient(135deg, #eaf7ef, #f3fbf6);
+            border: 1px solid #d4eddf;
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .score-label {
+            color: #47765b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 7px;
+        }
+
+        .score-value {
+            color: #16834a;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .score-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            background: #d8f1e2;
+            color: #16834a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .content-heading {
+            color: #24385f;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .table {
+            margin-bottom: 25px;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #edf2fb;
+            color: #34496f;
+            padding: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-color: #e1e8f3;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 14px;
+            color: #45536b;
+            font-size: 13px;
+            border-color: #edf0f6;
+        }
+
+        .table tbody tr:hover {
+            background: #f7f9ff;
+        }
+
+        .criterion-name {
+            font-weight: 700;
+            color: #243b68;
+        }
+
+        .marks-obtained {
+            color: #16834a;
+            font-weight: 800;
+        }
+
+        .marks-maximum {
+            color: #536582;
+            font-weight: 600;
+        }
+
+        .feedback-panel {
+            background: #f6f8fd;
+            border: 1px solid #e7ecf5;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .feedback-panel h6 {
+            color: #24385f;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .feedback-panel p {
+            color: #586780;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .evaluation-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-top: 17px;
+            border-top: 1px solid #edf0f6;
+        }
+
+        .info-item {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .info-item strong {
+            color: #34496f;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 55, 100, 0.07);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 78px;
+            height: 78px;
+            background: #eaf1ff;
+            color: #2456b3;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: 0 auto 18px;
+        }
+
+        .empty-state h5 {
+            color: #24385f;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #7b879c;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background: linear-gradient(135deg, #173b7a, #2862c5);
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-explore:hover {
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(36, 86, 179, 0.2);
+        }
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 24px 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 18px;
+            }
+
+            .result-header,
+            .result-body {
+                padding: 18px;
+            }
+
+            .score-value {
+                font-size: 25px;
+            }
+
+            .evaluation-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center header-content">
+
+            <div>
+                <div class="brand">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    EMP | STUDENT PORTAL
+                </div>
+
+                <h2>
+                    <i class="bi bi-award-fill me-2"></i>
+                    My Examination Results
+                </h2>
+
+                <p>Review your examination performance, marks and examiner feedback.</p>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn-dashboard">
+                <i class="bi bi-grid-fill me-2"></i>
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<div class="container main-content">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show mb-4"
+                 role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="section-heading">
+        <h4>
+            <i class="bi bi-bar-chart-fill me-2"></i>
+            Your Performance
+        </h4>
+
+        <p>All completed examination evaluations are displayed below.</p>
+    </div>
+
+    {% if results %}
+
+        {% for item in results %}
+            {% set evaluation = item.evaluation %}
+
+            <div class="result-card">
+
+                <!-- Examination Header -->
+                <div class="result-header">
+                    <h5>
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        {{ evaluation.booking.slot.examination.exam_title }}
+                    </h5>
+
+                    <p>
+                        <i class="bi bi-book-half me-1"></i>
+                        {{ evaluation.booking.slot.examination.course.course_name }}
+                    </p>
+                </div>
+
+                <div class="result-body">
+
+                    <!-- Total Score -->
+                    <div class="score-panel">
+
+                        <div>
+                            <div class="score-label">
+                                <i class="bi bi-trophy-fill me-1"></i>
+                                Total Marks Obtained
+                            </div>
+
+                            <h3 class="score-value">
+                                {{ evaluation.total_marks }}
+                                <span style="font-size: 17px; color: #629477;">
+                                    / {{ item.max_marks }}
+                                </span>
+                            </h3>
+                        </div>
+
+                        <div class="score-icon">
+                            <i class="bi bi-award-fill"></i>
+                        </div>
+
+                    </div>
+
+                    <!-- Criterion-wise Marks -->
+                    <h6 class="content-heading">
+                        <i class="bi bi-list-check me-2"></i>
+                        Criterion-wise Marks
+                    </h6>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>Evaluation Criterion</th>
+                                    <th>Marks Obtained</th>
+                                    <th>Maximum Marks</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for detail in evaluation.details %}
+                                    <tr>
+                                        <td>
+                                            <span class="criterion-name">
+                                                {{ detail.rubric.criterion_name }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="marks-obtained">
+                                                {{ detail.marks_obtained }}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <span class="marks-maximum">
+                                                {{ detail.rubric.max_marks }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <!-- Examiner Feedback -->
+                    <div class="feedback-panel">
+
+                        <h6>
+                            <i class="bi bi-chat-left-text-fill me-2"></i>
+                            Examiner Feedback
+                        </h6>
+
+                        <p>{{ evaluation.feedback or "No feedback provided." }}</p>
+
+                    </div>
+
+                    <!-- Evaluation Information -->
+                    <div class="evaluation-info">
+
+                        <div class="info-item">
+                            <i class="bi bi-person-check me-1"></i>
+                            <strong>Evaluated by:</strong>
+                            {{ evaluation.examiner.full_name }}
+                        </div>
+
+                        <div class="info-item">
+                            <i class="bi bi-calendar-check me-1"></i>
+                            <strong>Submitted on:</strong>
+                            {{ evaluation.submitted_at.strftime('%d-%m-%Y %I:%M %p') }}
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="bi bi-clipboard-data"></i>
+            </div>
+
+            <h5>No Results Available Yet</h5>
+
+            <p>
+                Your examination results will appear here once
+                the examiner completes your evaluation.
+            </p>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn-explore">
+                <i class="bi bi-house-door me-2"></i>
+                Return to Dashboard
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

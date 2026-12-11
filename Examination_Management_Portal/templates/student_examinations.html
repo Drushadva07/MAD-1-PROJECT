@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EMP - Available Examinations</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #142b50;
+            --blue: #2563eb;
+            --light-blue: #eff6ff;
+            --border: #e5eaf2;
+            --text: #263449;
+            --muted: #718096;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .top-header {
+            background: linear-gradient(120deg, #142b50, #2456a6);
+            color: white;
+            padding: 32px 0;
+            box-shadow: 0 5px 20px rgba(20, 43, 80, 0.12);
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #bfdbfe;
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .btn-back {
+            background: rgba(255,255,255,0.13);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 10px 17px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .main-content {
+            padding-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .page-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .exam-count {
+            background: #eaf2ff;
+            color: #1d4ed8;
+            padding: 9px 13px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .exam-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(31, 50, 81, 0.045);
+            overflow: hidden;
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(31, 50, 81, 0.09);
+            border-color: #c8d9f7;
+        }
+
+        .exam-card-top {
+            padding: 21px 21px 16px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .exam-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--light-blue);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .exam-title {
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 9px;
+            line-height: 1.5;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 6px 9px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .exam-card-body {
+            padding: 18px 21px 21px;
+        }
+
+        .description-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 7px;
+        }
+
+        .description-text {
+            color: #53647c;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 40px;
+            margin-bottom: 18px;
+        }
+
+        .booking-period {
+            background: #f8faff;
+            border: 1px solid #edf1f7;
+            border-radius: 10px;
+            padding: 13px;
+            margin-bottom: 18px;
+        }
+
+        .period-title {
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .period-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-bottom: 9px;
+        }
+
+        .period-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .period-icon {
+            color: var(--blue);
+            font-size: 14px;
+            margin-top: 1px;
+        }
+
+        .period-label {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .period-value {
+            color: #334155;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn-slots {
+            width: 100%;
+            background: linear-gradient(120deg, #1d4ed8, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-slots:hover {
+            background: #1d4ed8;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(31, 50, 81, 0.045);
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: #fff7ed;
+            color: #ea580c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 17px;
+        }
+
+        .empty-state h5 {
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 11px;
+            font-size: 13px;
+            padding: 14px 17px;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 576px) {
+            .top-header {
+                padding: 25px 0;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+
+            .header-actions {
+                margin-top: 17px;
+            }
+
+            .page-info {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="top-header">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <div class="brand">
+                    <i class="bi bi-mortarboard-fill me-2"></i>EMP
+                </div>
+
+                <h1 class="page-title">Available Examinations</h1>
+
+                <p class="page-subtitle">
+                    Explore examinations, check booking periods, and reserve your preferred slot.
+                </p>
+
+            </div>
+
+            <div class="col-md-4 text-md-end header-actions">
+
+                <a href="{{ url_for('dashboard') }}" class="btn-back">
+                    <i class="bi bi-grid-fill me-2"></i>
+                    Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+<main class="container main-content">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+
+            <div class="alert alert-info alert-dismissible fade show mb-3"
+                 role="alert">
+
+                <i class="bi bi-info-circle-fill me-2"></i>
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+
+            </div>
+
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Examination List Heading -->
+    {% if examinations %}
+
+        <div class="page-info">
+
+            <div>
+                <h5 class="section-title">Explore Examinations</h5>
+                <p class="section-subtitle">
+                    Select an examination to view available booking slots.
+                </p>
+            </div>
+
+            <div class="exam-count">
+                <i class="bi bi-journal-check me-1"></i>
+                {{ examinations | length }} Available Examination(s)
+            </div>
+
+        </div>
+
+        <!-- Examination Cards -->
+        <div class="row g-4">
+
+            {% for exam in examinations %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="exam-card">
+
+                        <!-- Card Header -->
+                        <div class="exam-card-top">
+
+                            <div class="exam-icon">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </div>
+
+                            <h5 class="exam-title">
+                                {{ exam.exam_title }}
+                            </h5>
+
+                            <span class="course-badge">
+                                <i class="bi bi-book me-1"></i>
+                                {{ exam.course.course_code }}
+                                - {{ exam.course.course_name }}
+                            </span>
+
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="exam-card-body">
+
+                            <div class="description-label">
+                                Examination Description
+                            </div>
+
+                            <p class="description-text">
+                                {{ exam.description or "No description available for this examination." }}
+                            </p>
+
+                            <!-- Booking Period -->
+                            <div class="booking-period">
+
+                                <div class="period-title">
+                                    <i class="bi bi-calendar-range me-1"></i>
+                                    Student Booking Period
+                                </div>
+
+                                <div class="period-row">
+
+                                    <i class="bi bi-calendar-check period-icon"></i>
+
+                                    <div>
+                                        <span class="period-label">Booking Opens</span>
+
+                                        <div class="period-value">
+                                            {{ exam.booking_start.strftime('%d-%m-%Y %I:%M %p') }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="period-row">
+
+                                    <i class="bi bi-calendar-x period-icon"></i>
+
+                                    <div>
+                                        <span class="period-label">Booking Closes</span>
+
+                                        <div class="period-value">
+                                            {{ exam.booking_end.strftime('%d-%m-%Y %I:%M %p') }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- View Slots -->
+                            <a href="{{ url_for('student_slots', exam_id=exam.id) }}"
+                               class="btn-slots">
+
+                                <i class="bi bi-calendar2-check"></i>
+                                View Available Slots
+                                <i class="bi bi-arrow-right ms-auto"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                <i class="bi bi-calendar-x"></i>
+            </div>
+
+            <h5>No Examinations Available</h5>
+
+            <p>
+                There are currently no active examinations available for booking.
+                Please check again later.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <div class="footer-text">
+        Examination Management Portal · Student Panel
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

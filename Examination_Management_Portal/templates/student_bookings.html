@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Bookings - EMP</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #26334d;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #101d46, #2456b3);
+            color: white;
+            padding: 30px 0;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 5px 18px rgba(16, 29, 70, 0.15);
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #c9dcff;
+            margin-bottom: 8px;
+        }
+
+        .page-header h2 {
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #dce8ff;
+            margin-bottom: 0;
+        }
+
+        .btn-dashboard {
+            background: rgba(255,255,255,0.13);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-dashboard:hover {
+            background: white;
+            color: #173b7a;
+        }
+
+        .main-content {
+            padding-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .section-heading h4 {
+            font-weight: 800;
+            color: #172b55;
+            margin: 0;
+        }
+
+        .section-heading p {
+            color: #7b879c;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .bookings-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 55, 100, 0.07);
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #172b55;
+            color: white;
+            padding: 17px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 18px 15px;
+            color: #45536b;
+            font-size: 13px;
+            border-color: #edf0f6;
+        }
+
+        .table tbody tr:hover {
+            background: #f7f9ff;
+        }
+
+        .exam-name {
+            font-weight: 700;
+            color: #243b68;
+            min-width: 150px;
+        }
+
+        .course-name {
+            font-weight: 600;
+            color: #536582;
+        }
+
+        .examiner-name {
+            font-weight: 600;
+            color: #34496f;
+            white-space: nowrap;
+        }
+
+        .date-text {
+            font-weight: 600;
+            color: #34496f;
+            white-space: nowrap;
+        }
+
+        .time-text {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-cancel {
+            background: #fff0f0;
+            color: #c03939;
+            border: 1px solid #f5cccc;
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-cancel:hover {
+            background: #c03939;
+            color: white;
+            border-color: #c03939;
+        }
+
+        .booking-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e5f7ed;
+            color: #16834a;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            width: 78px;
+            height: 78px;
+            background: #eaf1ff;
+            color: #2456b3;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: 0 auto 18px;
+        }
+
+        .empty-state h5 {
+            color: #24385f;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #7b879c;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background: linear-gradient(135deg, #173b7a, #2862c5);
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-explore:hover {
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(36, 86, 179, 0.2);
+        }
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 24px 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 18px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 13px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center header-content">
+
+            <div>
+                <div class="brand">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    EMP | STUDENT PORTAL
+                </div>
+
+                <h2>
+                    <i class="bi bi-calendar-check me-2"></i>
+                    My Bookings
+                </h2>
+
+                <p>View and manage your examination slot bookings.</p>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn-dashboard">
+                <i class="bi bi-grid-fill me-2"></i>
+                Dashboard
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<div class="container main-content">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show mb-4"
+                 role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Section Heading -->
+    <div class="section-heading">
+        <div>
+            <h4>
+                <i class="bi bi-journal-check me-2"></i>
+                Your Examination Schedule
+            </h4>
+
+            <p>Check your examination details and scheduled time.</p>
+        </div>
+
+        {% if bookings %}
+            <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                {{ bookings|length }} Booking(s)
+            </span>
+        {% endif %}
+    </div>
+
+    {% if bookings %}
+
+        <!-- Bookings Table -->
+        <div class="bookings-card">
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Examination</th>
+                            <th>Course</th>
+                            <th>Examiner</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for booking in bookings %}
+                            <tr>
+
+                                <td>
+                                    <div class="exam-name">
+                                        <i class="bi bi-file-earmark-text me-2"></i>
+                                        {{ booking.slot.examination.exam_title }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="course-name">
+                                        {{ booking.slot.examination.course.course_name }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="examiner-name">
+                                        <i class="bi bi-person-badge me-1"></i>
+                                        {{ booking.slot.examiner.full_name }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        <i class="bi bi-calendar3 me-1"></i>
+                                        {{ booking.slot.slot_date.strftime('%d-%m-%Y') }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="time-text">
+                                        <i class="bi bi-clock me-1"></i>
+                                        {{ booking.slot.start_time.strftime('%I:%M %p') }}
+                                        -
+                                        {{ booking.slot.end_time.strftime('%I:%M %p') }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <form method="POST"
+                                          action="{{ url_for('cancel_booking', booking_id=booking.id) }}"
+                                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                                        <button type="submit"
+                                                class="btn btn-cancel">
+                                            <i class="bi bi-x-circle me-1"></i>
+                                            Cancel Booking
+                                        </button>
+
+                                    </form>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="bookings-card">
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    <i class="bi bi-calendar2-x"></i>
+                </div>
+
+                <h5>No Current Bookings</h5>
+
+                <p>
+                    You haven't booked any examination slots yet.
+                    Explore available examinations to reserve your seat.
+                </p>
+
+                <a href="{{ url_for('student_examinations') }}"
+                   class="btn-explore">
+                    <i class="bi bi-search me-2"></i>
+                    Explore Examinations
+                </a>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

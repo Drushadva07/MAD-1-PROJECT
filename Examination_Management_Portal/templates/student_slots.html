@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Available Slots - EMP</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #26334d;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #101d46, #2456b3);
+            color: white;
+            padding: 30px 0;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 5px 18px rgba(16, 29, 70, 0.15);
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #c9dcff;
+            margin-bottom: 8px;
+        }
+
+        .page-header h2 {
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .page-header p {
+            color: #dce8ff;
+            margin-bottom: 0;
+        }
+
+        .btn-back {
+            background: rgba(255,255,255,0.13);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            background: white;
+            color: #173b7a;
+        }
+
+        .main-content {
+            padding-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .exam-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 55, 100, 0.07);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .exam-card-body {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .exam-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: #eaf1ff;
+            color: #2456b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+
+        .exam-card h4 {
+            font-weight: 800;
+            color: #172b55;
+            margin-bottom: 8px;
+        }
+
+        .exam-card p {
+            color: #68758c;
+            margin: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+
+        .section-heading h4 {
+            font-weight: 800;
+            color: #172b55;
+            margin: 0;
+        }
+
+        .section-heading p {
+            color: #7b879c;
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .slots-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 55, 100, 0.07);
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #172b55;
+            color: white;
+            padding: 17px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 17px 15px;
+            color: #45536b;
+            font-size: 13px;
+            border-color: #edf0f6;
+        }
+
+        .table tbody tr:hover {
+            background: #f7f9ff;
+        }
+
+        .examiner-name {
+            font-weight: 700;
+            color: #243b68;
+        }
+
+        .date-text {
+            font-weight: 600;
+            color: #34496f;
+        }
+
+        .time-text {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .capacity-badge {
+            background: #eef2fa;
+            color: #42577c;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .seats-badge {
+            background: #e5f7ed;
+            color: #16834a;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #176b45, #23965f);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 9px 15px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-book:hover {
+            background: #125b3a;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .status-badge {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-full {
+            background: #fde9e9;
+            color: #c03939;
+        }
+
+        .status-unavailable {
+            background: #edf0f5;
+            color: #69758a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            background: #fff3df;
+            color: #d58a22;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 18px;
+        }
+
+        .empty-state h5 {
+            color: #24385f;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #7b879c;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 24px 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 18px;
+            }
+
+            .exam-card-body {
+                padding: 20px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 13px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="page-header">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center header-content">
+
+            <div>
+                <div class="brand">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    EMP | STUDENT PORTAL
+                </div>
+
+                <h2>
+                    <i class="bi bi-calendar2-check me-2"></i>
+                    Available Slots
+                </h2>
+
+                <p>Choose a suitable examination slot and reserve your seat.</p>
+            </div>
+
+            <a href="{{ url_for('student_examinations') }}"
+               class="btn-back">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Examinations
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<div class="container main-content">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show mb-4"
+                 role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Examination Information -->
+    <div class="exam-card">
+        <div class="exam-card-body">
+
+            <div class="exam-icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+
+            <div>
+                <h4>{{ examination.exam_title }}</h4>
+
+                <p>
+                    <i class="bi bi-book-half me-2"></i>
+                    <strong>Course:</strong>
+                    {{ examination.course.course_name }}
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Available Slots -->
+    <div class="section-heading">
+        <div>
+            <h4>
+                <i class="bi bi-calendar-week me-2"></i>
+                Examination Slot Schedule
+            </h4>
+
+            <p>Review the examiner, date, time and remaining seats before booking.</p>
+        </div>
+
+        {% if slot_details %}
+            <span class="badge rounded-pill text-bg-primary px-3 py-2">
+                {{ slot_details|length }} Slot(s)
+            </span>
+        {% endif %}
+    </div>
+
+    {% if slot_details %}
+
+        <div class="slots-card">
+            <div class="table-responsive">
+
+                <table class="table">
+
+                    <thead>
+                        <tr>
+                            <th>Examiner</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Capacity</th>
+                            <th>Available Seats</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in slot_details %}
+                            <tr>
+
+                                <td>
+                                    <div class="examiner-name">
+                                        <i class="bi bi-person-badge me-2"></i>
+                                        {{ item.slot.examiner.full_name }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        <i class="bi bi-calendar3 me-1"></i>
+                                        {{ item.slot.slot_date.strftime('%d-%m-%Y') }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="time-text">
+                                        <i class="bi bi-clock me-1"></i>
+                                        {{ item.slot.start_time.strftime('%I:%M %p') }}
+                                        -
+                                        {{ item.slot.end_time.strftime('%I:%M %p') }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="capacity-badge">
+                                        {{ item.slot.capacity }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if item.remaining > 0 %}
+                                        <span class="seats-badge">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            {{ item.remaining }}
+                                        </span>
+                                    {% else %}
+                                        <span class="status-badge status-full">
+                                            0 Seats
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.remaining > 0
+                                          and item.slot.slot_date >= now.date()
+                                          and (item.slot.slot_date > now.date()
+                                               or item.slot.start_time > now.time())
+                                          and examination.booking_start <= now
+                                          and now <= examination.booking_end %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('book_slot', slot_id=item.slot.id) }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-book">
+                                                <i class="bi bi-calendar-plus me-1"></i>
+                                                Book Slot
+                                            </button>
+
+                                        </form>
+
+                                    {% elif item.remaining <= 0 %}
+
+                                        <span class="status-badge status-full">
+                                            <i class="bi bi-x-circle me-1"></i>
+                                            Full
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status-badge status-unavailable">
+                                            <i class="bi bi-lock me-1"></i>
+                                            Not Available
+                                        </span>
+
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    {% else %}
+
+        <!-- Empty State -->
+        <div class="slots-card">
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    <i class="bi bi-calendar-x"></i>
+                </div>
+
+                <h5>No Slots Available Yet</h5>
+
+                <p>
+                    No slots have been created for this examination yet.
+                    Please check again later.
+                </p>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
